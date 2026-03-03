@@ -163,6 +163,32 @@ td{padding:7px 6px 7px 0;border-bottom:1px solid var(--bdr);color:var(--dk);}
 
 <div class="div"></div>
 
+
+<div class="div"></div>
+
+<!-- VILLA INSTAGRAM -->
+<div class="ph"><div class="pl ol">Instagram &mdash; @lavillanellisolaverde</div><div class="pline"></div></div>
+<div class="sg g4">
+  <div class="sc"><div class="sl">Followers</div><div class="sv">229</div><div class="ss">+7 in Feb 2026</div></div>
+  <div class="sc"><div class="sl">Total Posts</div><div class="sv g">102</div><div class="ss">All time</div></div>
+  <div class="sc"><div class="sl">Feb 2026 Views</div><div class="sv t">431</div><div class="sb">+306% vs Jan</div></div>
+  <div class="sc"><div class="sl">Feb Non-Follower Reach</div><div class="sv a">31%</div><div class="ss">+403% vs Jan</div></div>
+</div>
+<div class="star">&#9733; January proof of concept: <span>Zero posts in January = zero meaningful data. 1 reel + 2 posts in February = +306% views. The account responds immediately to content. Silence kills it. Consistency grows it.</span></div>
+<div class="cg c2">
+  <div class="cc"><div class="ct">Monthly Views <strong>Content vs Silence</strong></div><canvas id="vlV" height="120"></canvas></div>
+  <div class="cc"><div class="ct">Followers Growth <strong>Cumulative</strong></div><canvas id="vlF" height="120"></canvas></div>
+</div>
+<div class="cc" style="margin-bottom:14px">
+  <div class="ct">Monthly Breakdown <strong>@lavillanellisolaverde Content vs Performance</strong></div>
+  <table><thead><tr><th>Month</th><th>Reels</th><th>Posts</th><th>Views</th><th>Non-Followers</th><th>Followers</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Jan 2026</td><td>0</td><td>0</td><td>&mdash;</td><td>&mdash;</td><td>222</td><td style="color:var(--ac);font-size:0.6rem">No content posted</td></tr>
+    <tr><td>Feb 2026</td><td>1</td><td>2</td><td>431</td><td>31%</td><td>229</td><td style="color:var(--oll);font-size:0.6rem">+306% recovery</td></tr>
+  </tbody></table>
+  <div class="note" style="margin-top:10px">102 posts total &middot; 418 following &middot; Opportunity: reduce following ratio, increase content frequency to 3-4x per week during pruning season</div>
+</div>
+
 <!-- MEDIUM -->
 <div class="ph"><div class="pl mu">Medium &mdash; @lifeunwound</div><div class="pline"></div></div>
 <div class="sg g3">
@@ -175,12 +201,12 @@ td{padding:7px 6px 7px 0;border-bottom:1px solid var(--bdr);color:var(--dk);}
 <!-- MASTER INSIGHTS -->
 <div class="ins">
   <strong>Master Insights &middot; March 2026</strong><br>
-  Ghost 85% open rate is 2.4x industry average &mdash; every subscriber is genuinely reading. Belgium #1 audience reflects corporate network; USA + Australia = organic international reach. "October &mdash; Optimistic" newsletter highest click rate (63%) &mdash; forward momentum content drives action more than any other topic. Substack Feb breakout (354 views) and Instagram Popcorn Feb peak (433 views, 87% non-followers) both driven by more reels that month. LU Instagram best single piece: "Ten reasons to use a Coach" reel &mdash; 95 views, text-on-sea format. Facebook early stage &mdash; 0 shares is the metric to move. Medium launches Thursday. Pattern consistent across every platform: post &rarr; spike. The content works. Frequency and format consistency are the only levers.
+  Ghost 85% open rate is 2.4x industry average &mdash; every subscriber is genuinely reading. Belgium #1 audience reflects corporate network; USA + Australia = organic international reach. "October &mdash; Optimistic" newsletter highest click rate (63%) &mdash; forward momentum content drives action more than any other topic. Substack Feb breakout (354 views) and Instagram Popcorn Feb peak (433 views, 87% non-followers) both driven by more reels that month. LU Instagram best single piece: "Ten reasons to use a Coach" reel &mdash; 95 views, text-on-sea format. Facebook early stage &mdash; 0 shares is the metric to move. Villa Instagram: 0 posts in January = collapse, 1 reel + 2 posts in February = +306% views. Starkest proof of the pattern across all platforms. Medium launches Thursday. Consistent across every platform: post &rarr; spike. The content works. Frequency is the only lever.
 </div>
 
 <div class="ftr">
   <span>LifeUnwound &middot; Master Strategy &middot; Full Analytics Dashboard v2</span>
-  <span>Ghost + Substack + Instagram (x2) + Facebook + Medium &middot; 03 Mar 2026</span>
+  <span>Ghost + Substack + Instagram (x3) + Facebook + Medium &middot; 03 Mar 2026</span>
 </div>
 
 <script>
@@ -209,6 +235,11 @@ new Chart(document.getElementById('ipR'),{type:'line',data:{labels:['Nov 2025','
 // Instagram LU
 new Chart(document.getElementById('luV'),{type:'bar',data:{labels:['Dec 2025','Jan 2026','Feb 2026'],datasets:[{data:[193,112,200],backgroundColor:['rgba(42,122,106,0.85)','rgba(42,122,106,0.5)','rgba(42,122,106,0.7)'],borderWidth:0,borderRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,beginAtZero:true}}}});
 new Chart(document.getElementById('luR'),{type:'line',data:{labels:['Dec 2025','Jan 2026'],datasets:[{data:[73,43],borderColor:'#2a7a6a',backgroundColor:'rgba(42,122,106,0.08)',borderWidth:2.5,pointBackgroundColor:'#2a7a6a',pointRadius:6,fill:true,tension:0.3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,min:0,max:100,ticks:{callback:v=>v+'%'}}}}});
+
+
+// Villa Instagram
+new Chart(document.getElementById('vlV'),{type:'bar',data:{labels:['Jan 2026','Feb 2026'],datasets:[{data:[0,431],backgroundColor:['rgba(196,77,46,0.3)','rgba(45,74,45,0.85)'],borderWidth:0,borderRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,beginAtZero:true}}}});
+new Chart(document.getElementById('vlF'),{type:'line',data:{labels:['Jan 2026','Feb 2026'],datasets:[{data:[222,229],borderColor:'#2d4a2d',backgroundColor:'rgba(45,74,45,0.08)',borderWidth:2.5,pointBackgroundColor:'#2d4a2d',pointRadius:6,fill:true,tension:0.3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,min:210,max:240,ticks:{stepSize:5}}}}});
 
 // Facebook
 const fbOpts={responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:9},padding:8,boxWidth:9}}},cutout:'65%'};
