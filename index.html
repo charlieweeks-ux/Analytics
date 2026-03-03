@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeUnwound Analytics</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Mono:wght@300;400;500&display=swap');
+:root{--bg:#f7f4ef;--sur:#fff;--sur2:#f0ece4;--bdr:#e0d9ce;--dk:#1c1a16;--ol:#2d4a2d;--oll:#4a7c4a;--go:#8b6914;--gol:#c9a84c;--mu:#8a8078;--ac:#c44d2e;--te:#2a7a6a;--bl:#2a4a7a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--dk);font-family:'DM Mono',monospace;padding:40px 36px;}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--dk);padding-bottom:24px;margin-bottom:32px;}
+.brand{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--ol);}
+.brand em{font-style:italic;color:var(--go);}
+.hdr-r{text-align:right;font-size:0.58rem;color:var(--mu);letter-spacing:0.1em;line-height:1.8;}
+.ph{display:flex;align-items:center;gap:10px;margin:28px 0 14px;}
+.pl{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:#fff;padding:4px 12px;white-space:nowrap;}
+.pl.ol{background:var(--ol);}.pl.go{background:var(--go);}.pl.te{background:var(--te);}.pl.bl{background:var(--bl);}.pl.mu{background:var(--mu);}
+.pline{flex:1;height:1px;background:var(--bdr);}
+.sg{display:grid;gap:12px;margin-bottom:18px;}
+.g4{grid-template-columns:repeat(4,1fr);}.g3{grid-template-columns:repeat(3,1fr);}.g5{grid-template-columns:repeat(5,1fr);}
+.sc{background:var(--sur);border:1px solid var(--bdr);padding:18px 16px;}
+.sl{font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--mu);margin-bottom:8px;}
+.sv{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--ol);line-height:1;}
+.sv.g{color:var(--go);}.sv.t{color:var(--te);}.sv.a{color:var(--ac);}.sv.b{color:var(--bl);}
+.ss{font-size:0.52rem;color:var(--mu);margin-top:5px;}
+.sb{display:inline-block;font-size:0.52rem;padding:2px 7px;background:#e8f5e8;color:var(--oll);margin-top:5px;border:1px solid #c8e8c8;}
+.cg{display:grid;gap:14px;margin-bottom:14px;}
+.c2m{grid-template-columns:2fr 1fr;}.c2{grid-template-columns:1fr 1fr;}.c3{grid-template-columns:repeat(3,1fr);}
+.cc{background:var(--sur);border:1px solid var(--bdr);padding:22px;}
+.ct{font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--mu);margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline;}
+.ct strong{font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-weight:600;color:var(--dk);letter-spacing:0;text-transform:none;font-style:italic;}
+table{width:100%;border-collapse:collapse;font-size:0.65rem;}
+th{font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mu);padding:0 6px 8px 0;text-align:left;border-bottom:1px solid var(--bdr);}
+td{padding:7px 6px 7px 0;border-bottom:1px solid var(--bdr);color:var(--dk);}
+.geo{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.gi{background:var(--sur2);border:1px solid var(--bdr);padding:12px;text-align:center;}
+.gf{font-size:1.3rem;margin-bottom:4px;}.gc{font-size:0.55rem;color:var(--mu);margin-bottom:3px;}
+.gn{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--ol);}
+.div{height:1px;background:var(--bdr);margin:28px 0;}
+.star{background:var(--sur2);border:1px solid var(--bdr);padding:10px 14px;font-size:0.6rem;color:var(--go);margin-bottom:14px;}
+.star span{color:var(--dk);}
+.ins{background:var(--ol);color:#e8f0e8;padding:14px 18px;font-size:0.62rem;line-height:1.8;margin-bottom:14px;}
+.ins strong{color:var(--gol);}
+.ftr{margin-top:28px;padding-top:14px;border-top:1px solid var(--bdr);font-size:0.52rem;color:var(--mu);display:flex;justify-content:space-between;}
+.note{font-size:0.55rem;color:var(--mu);font-style:italic;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="brand">Life<em>Unwound</em> &middot; Analytics</div>
+  <div class="hdr-r">ALL TIME &middot; NOV 2025 &mdash; MAR 2026<br>EXPORTED 03 MAR 2026</div>
+</div>
+
+<!-- GHOST -->
+<div class="ph"><div class="pl ol">Ghost &mdash; lifeunwound.ghost.io</div><div class="pline"></div></div>
+<div class="sg g4">
+  <div class="sc"><div class="sl">Unique Visitors</div><div class="sv">258</div><div class="ss">All time</div></div>
+  <div class="sc"><div class="sl">Total Views</div><div class="sv g">552</div><div class="ss">2.1 pages/visitor</div></div>
+  <div class="sc"><div class="sl">Newsletter Subscribers</div><div class="sv t">9</div><div class="sb">+100% growth</div></div>
+  <div class="sc"><div class="sl">Avg Open Rate</div><div class="sv">85%</div><div class="ss">Industry avg ~35%</div></div>
+</div>
+<div class="cg c2m">
+  <div class="cc"><div class="ct">Web Traffic <strong>Cumulative Growth</strong></div><canvas id="gT" height="120"></canvas></div>
+  <div class="cc"><div class="ct">Top Sources <strong>How Readers Find You</strong></div><canvas id="gS" height="120"></canvas></div>
+</div>
+<div class="cc" style="margin-bottom:14px">
+  <div class="ct">Newsletter Performance <strong>Opens &amp; Clicks by Issue</strong></div>
+  <table><thead><tr><th>Issue</th><th>Date</th><th>Sent</th><th>Opens</th><th>Clicks</th></tr></thead>
+  <tbody>
+    <tr><td>April 2025 &ndash; Unexpected change</td><td style="color:var(--mu);font-size:0.58rem">25 Nov 25</td><td>2</td><td>100%</td><td>50%</td></tr>
+    <tr><td>October &ndash; Optimistic about the future</td><td style="color:var(--mu);font-size:0.58rem">4 Feb 26</td><td>8</td><td>100%</td><td>63%</td></tr>
+    <tr><td>November 2025. Breakthrough. Heading for freedom</td><td style="color:var(--mu);font-size:0.58rem">20 Feb 26</td><td>9</td><td>89%</td><td>11%</td></tr>
+    <tr><td>September &ndash; Navigating redundancy</td><td style="color:var(--mu);font-size:0.58rem">26 Jan 26</td><td>7</td><td>86%</td><td>14%</td></tr>
+    <tr><td>New Year New Start</td><td style="color:var(--mu);font-size:0.58rem">7 Jan 26</td><td>6</td><td>83%</td><td>33%</td></tr>
+    <tr><td>Ten reasons to use a life coach in 2026</td><td style="color:var(--mu);font-size:0.58rem">11 Dec 25</td><td>6</td><td>83%</td><td>17%</td></tr>
+    <tr><td>Ten reasons to use a Coach</td><td style="color:var(--mu);font-size:0.58rem">13 Feb 26</td><td>10</td><td>80%</td><td>10%</td></tr>
+  </tbody></table>
+</div>
+<div class="cc" style="margin-bottom:14px">
+  <div class="ct">Top Locations <strong>Where Your Readers Are</strong></div>
+  <div class="geo">
+    <div class="gi"><div class="gf">&#127463;&#127466;</div><div class="gc">Belgium</div><div class="gn">80</div></div>
+    <div class="gi"><div class="gf">&#127482;&#127480;</div><div class="gc">USA</div><div class="gn">74</div></div>
+    <div class="gi"><div class="gf">&#127470;&#127481;</div><div class="gc">Italy</div><div class="gn">41</div></div>
+    <div class="gi"><div class="gf">&#127468;&#127463;</div><div class="gc">UK</div><div class="gn">39</div></div>
+    <div class="gi"><div class="gf">&#127462;&#127482;</div><div class="gc">Australia</div><div class="gn">8</div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- SUBSTACK -->
+<div class="ph"><div class="pl go">Substack &mdash; Salty n Sweet Popcorn</div><div class="pline"></div></div>
+<div class="sg g3">
+  <div class="sc"><div class="sl">Subscribers</div><div class="sv g">12</div><div class="sb">+200% since Nov 2025</div></div>
+  <div class="sc"><div class="sl">Total Views</div><div class="sv">762</div><div class="ss">Nov 2025 &mdash; Mar 2026</div></div>
+  <div class="sc"><div class="sl">Peak Daily Views</div><div class="sv a">66</div><div class="ss">02 Feb 2026</div></div>
+</div>
+<div class="cg c2">
+  <div class="cc"><div class="ct">Daily Traffic <strong>Nov 2025 &mdash; Mar 2026</strong></div><canvas id="sT" height="120"></canvas></div>
+  <div class="cc"><div class="ct">Subscriber Growth <strong>Cumulative</strong></div><canvas id="sS" height="120"></canvas></div>
+</div>
+
+<div class="div"></div>
+
+<!-- INSTAGRAM POPCORN -->
+<div class="ph"><div class="pl go">Instagram &mdash; @saltynsweetpopcorn</div><div class="pline"></div></div>
+<div class="sg g4">
+  <div class="sc"><div class="sl">Total Views (period)</div><div class="sv g">1,466</div><div class="ss">Nov 2025 &mdash; Feb 2026</div></div>
+  <div class="sc"><div class="sl">Peak Month</div><div class="sv">595</div><div class="ss">December 2025</div></div>
+  <div class="sc"><div class="sl">Avg Non-Follower Reach</div><div class="sv t">61%</div><div class="ss">Organic discovery</div></div>
+  <div class="sc"><div class="sl">Peak Non-Follower Reach</div><div class="sv a">87%</div><div class="ss">Feb 2026 &middot; 3 reels</div></div>
+</div>
+<div class="cg c2">
+  <div class="cc"><div class="ct">Monthly Views <strong>Reels + Posts</strong></div><canvas id="ipV" height="120"></canvas></div>
+  <div class="cc"><div class="ct">Non-Follower Reach % <strong>Organic Discovery</strong></div><canvas id="ipR" height="120"></canvas></div>
+</div>
+
+<div class="div"></div>
+
+<!-- INSTAGRAM LU -->
+<div class="ph"><div class="pl te">Instagram &mdash; @1lifeunwound</div><div class="pline"></div></div>
+<div class="sg g4">
+  <div class="sc"><div class="sl">Total Views (period)</div><div class="sv t">505</div><div class="ss">Dec 2025 &mdash; Feb 2026</div></div>
+  <div class="sc"><div class="sl">Peak Month</div><div class="sv">193</div><div class="ss">December 2025 &middot; 3 reels</div></div>
+  <div class="sc"><div class="sl">Best Reel Views</div><div class="sv a">95</div><div class="ss">Ten Reasons to use a Coach</div></div>
+  <div class="sc"><div class="sl">Followers (Feb)</div><div class="sv">19</div><div class="ss">Growing steadily</div></div>
+</div>
+<div class="star">&#9733; Top performing content: <span>"Ten reasons to use a Coach in 2026" reel &mdash; 95 views, best single piece across all LU platforms Jan/Feb. Format: text overlay on sea horizon. Replicate this template.</span></div>
+<div class="cg c2">
+  <div class="cc"><div class="ct">Monthly Views <strong>Reels + Posts</strong></div><canvas id="luV" height="120"></canvas></div>
+  <div class="cc"><div class="ct">Non-Follower Reach % <strong>Organic Discovery</strong></div><canvas id="luR" height="120"></canvas></div>
+</div>
+<div class="cc" style="margin-bottom:14px">
+  <div class="ct">Monthly Breakdown <strong>@1lifeunwound Content vs Performance</strong></div>
+  <table><thead><tr><th>Month</th><th>Reels</th><th>Posts</th><th>Views</th><th>Non-Followers</th><th>Followers</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Nov 2025</td><td>1</td><td>1</td><td>—</td><td>—</td><td>—</td><td style="color:var(--mu);font-size:0.6rem">Launch month</td></tr>
+    <tr><td>Dec 2025</td><td>3</td><td>—</td><td>193</td><td>73%</td><td>21</td><td style="color:var(--oll);font-size:0.6rem">Best month</td></tr>
+    <tr><td>Jan 2026</td><td>2</td><td>1</td><td>112</td><td>43%</td><td>19</td><td style="color:var(--mu);font-size:0.6rem">Reach dropped</td></tr>
+    <tr><td>Feb 2026</td><td>2</td><td>—</td><td>~200</td><td>—</td><td>—</td><td style="color:var(--oll);font-size:0.6rem">Views recovering</td></tr>
+  </tbody></table>
+</div>
+
+<div class="div"></div>
+
+<!-- FACEBOOK -->
+<div class="ph"><div class="pl bl">Facebook &mdash; LifeUnwound Page</div><div class="pline"></div></div>
+<div class="sg g4">
+  <div class="sc"><div class="sl">Total Interactions</div><div class="sv b">6</div><div class="sb">+100% prev period</div></div>
+  <div class="sc"><div class="sl">Reactions</div><div class="sv">4</div><div class="ss">66.7% of interactions</div></div>
+  <div class="sc"><div class="sl">Comments</div><div class="sv g">2</div><div class="ss">33.3% of interactions</div></div>
+  <div class="sc"><div class="sl">Shares</div><div class="sv" style="color:var(--mu)">0</div><div class="ss">Opportunity to grow</div></div>
+</div>
+<div class="cg c3">
+  <div class="cc"><div class="ct">By Interaction Type <strong>Reactions vs Comments</strong></div><canvas id="fbT" height="160"></canvas></div>
+  <div class="cc"><div class="ct">By Content Type <strong>Links vs Reels</strong></div><canvas id="fbC" height="160"></canvas></div>
+  <div class="cc"><div class="ct">Audience Split <strong>Followers vs Non-Followers</strong></div><canvas id="fbA" height="160"></canvas></div>
+</div>
+<div class="note" style="margin-bottom:14px">Activity concentrated early Feb &mdash; correlates with newsletter send dates. Facebook currently functions as a distribution channel not a discovery channel. 0 shares is the key metric to move.</div>
+
+<div class="div"></div>
+
+<!-- MEDIUM -->
+<div class="ph"><div class="pl mu">Medium &mdash; @lifeunwound</div><div class="pline"></div></div>
+<div class="sg g3">
+  <div class="sc"><div class="sl">Status</div><div class="sv" style="font-size:1.4rem;color:var(--mu)">Pre-launch</div><div class="ss">First essay publishing Thu 5 Mar</div></div>
+  <div class="sc"><div class="sl">Peak Followers (YTD)</div><div class="sv">6</div><div class="ss">Reached Mar 2026 &middot; resets as accounts deactivate</div></div>
+  <div class="sc"><div class="sl">Target (Month 1)</div><div class="sv g">50+</div><div class="ss">Views after waterfall distribution</div></div>
+</div>
+<div class="note" style="margin-bottom:14px">Medium metrics will populate after Thursday. Track: views, reads, read ratio (target 60%+), and followers. Update this dashboard end of March.</div>
+
+<!-- MASTER INSIGHTS -->
+<div class="ins">
+  <strong>Master Insights &middot; March 2026</strong><br>
+  Ghost 85% open rate is 2.4x industry average &mdash; every subscriber is genuinely reading. Belgium #1 audience reflects corporate network; USA + Australia = organic international reach. "October &mdash; Optimistic" newsletter highest click rate (63%) &mdash; forward momentum content drives action more than any other topic. Substack Feb breakout (354 views) and Instagram Popcorn Feb peak (433 views, 87% non-followers) both driven by more reels that month. LU Instagram best single piece: "Ten reasons to use a Coach" reel &mdash; 95 views, text-on-sea format. Facebook early stage &mdash; 0 shares is the metric to move. Medium launches Thursday. Pattern consistent across every platform: post &rarr; spike. The content works. Frequency and format consistency are the only levers.
+</div>
+
+<div class="ftr">
+  <span>LifeUnwound &middot; Master Strategy &middot; Full Analytics Dashboard v2</span>
+  <span>Ghost + Substack + Instagram (x2) + Facebook + Medium &middot; 03 Mar 2026</span>
+</div>
+
+<script>
+Chart.defaults.font.family="'DM Mono',monospace";
+Chart.defaults.font.size=10;
+Chart.defaults.color='#8a8078';
+const G={color:'rgba(224,217,206,0.5)'};
+
+// Ghost traffic
+new Chart(document.getElementById('gT'),{type:'line',data:{labels:['Nov','Dec','Jan','Feb','Mar'],datasets:[{data:[15,45,120,360,420],borderColor:'#2d4a2d',backgroundColor:'rgba(45,74,45,0.08)',borderWidth:2.5,pointBackgroundColor:'#2d4a2d',pointRadius:4,fill:true,tension:0.4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,beginAtZero:true}}}});
+
+// Ghost sources
+new Chart(document.getElementById('gS'),{type:'doughnut',data:{labels:['Direct','Facebook','Ghost.io','CoachMeFree','Newsletter','Instagram'],datasets:[{data:[173,29,28,11,7,3],backgroundColor:['rgba(45,74,45,0.85)','rgba(139,105,20,0.8)','rgba(42,122,106,0.8)','rgba(196,77,46,0.7)','rgba(45,74,45,0.4)','rgba(139,105,20,0.4)'],borderColor:'#f7f4ef',borderWidth:2}]},options:{responsive:true,plugins:{legend:{position:'right',labels:{font:{size:9},padding:8,boxWidth:9}}}}});
+
+// Substack traffic
+const sd=['29/11','30/11','01/12','02/12','03/12','04/12','05/12','06/12','07/12','08/12','09/12','10/12','11/12','14/12','15/12','16/12','17/12','18/12','19/12','20/12','28/12','30/12','01/01','06/01','09/01','10/01','11/01','12/01','13/01','14/01','15/01','16/01','17/01','19/01','22/01','24/01','25/01','27/01','29/01','30/01','31/01','01/02','02/02','03/02','04/02','05/02','06/02','07/02','08/02','09/02','10/02','11/02','12/02','13/02','14/02','15/02','16/02','18/02','19/02','21/02','23/02','24/02','25/02','26/02','27/02','28/02','01/03','02/03','03/03'];
+const sv=[16,1,3,10,4,2,9,30,3,1,28,9,5,1,8,1,1,4,44,7,3,4,2,4,2,10,7,6,1,20,12,3,7,5,1,1,1,2,9,1,6,20,66,6,7,10,35,22,7,22,10,35,34,23,2,5,11,10,1,1,3,18,4,1,16,3,1,6,1];
+new Chart(document.getElementById('sT'),{type:'bar',data:{labels:sd.map(d=>(d==='29/11'||d==='01/12'||d==='01/01'||d==='01/02'||d==='01/03')?d:''),datasets:[{data:sv,backgroundColor:sd.map(d=>d.includes('/11')?'rgba(139,105,20,0.5)':d.includes('/12')?'rgba(139,105,20,0.7)':d.includes('/01')?'rgba(42,122,106,0.6)':'rgba(196,77,46,0.75)'),borderWidth:0,borderRadius:1}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>sd[i[0].dataIndex],label:i=>i.raw+' views'}}},scales:{x:{grid:G,ticks:{font:{size:8}}},y:{grid:G}}}});
+
+new Chart(document.getElementById('sS'),{type:'line',data:{labels:['Nov 29','Dec 6','Dec 19','Jan 1','Jan 25','Jan 29','Feb 1','Feb 10','Feb 11','Mar 3'],datasets:[{data:[4,5,6,6,8,9,10,11,12,12],borderColor:'#8b6914',backgroundColor:'rgba(139,105,20,0.08)',borderWidth:2.5,pointBackgroundColor:'#8b6914',pointRadius:4,fill:true,tension:0.3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G,ticks:{maxRotation:30,font:{size:8}}},y:{grid:G,min:3,max:14,ticks:{stepSize:1}}}}});
+
+// Instagram Popcorn
+new Chart(document.getElementById('ipV'),{type:'bar',data:{labels:['Nov 2025','Dec 2025','Jan 2026','Feb 2026'],datasets:[{data:[306,595,132,433],backgroundColor:['rgba(139,105,20,0.5)','rgba(139,105,20,0.85)','rgba(42,122,106,0.5)','rgba(196,77,46,0.75)'],borderWidth:0,borderRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,beginAtZero:true}}}});
+new Chart(document.getElementById('ipR'),{type:'line',data:{labels:['Nov 2025','Dec 2025','Jan 2026','Feb 2026'],datasets:[{data:[73,63,21,87],borderColor:'#c44d2e',backgroundColor:'rgba(196,77,46,0.08)',borderWidth:2.5,pointBackgroundColor:'#c44d2e',pointRadius:6,fill:true,tension:0.3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,min:0,max:100,ticks:{callback:v=>v+'%'}}}}});
+
+// Instagram LU
+new Chart(document.getElementById('luV'),{type:'bar',data:{labels:['Dec 2025','Jan 2026','Feb 2026'],datasets:[{data:[193,112,200],backgroundColor:['rgba(42,122,106,0.85)','rgba(42,122,106,0.5)','rgba(42,122,106,0.7)'],borderWidth:0,borderRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,beginAtZero:true}}}});
+new Chart(document.getElementById('luR'),{type:'line',data:{labels:['Dec 2025','Jan 2026'],datasets:[{data:[73,43],borderColor:'#2a7a6a',backgroundColor:'rgba(42,122,106,0.08)',borderWidth:2.5,pointBackgroundColor:'#2a7a6a',pointRadius:6,fill:true,tension:0.3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:G},y:{grid:G,min:0,max:100,ticks:{callback:v=>v+'%'}}}}});
+
+// Facebook
+const fbOpts={responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:9},padding:8,boxWidth:9}}},cutout:'65%'};
+new Chart(document.getElementById('fbT'),{type:'doughnut',data:{labels:['Reactions','Comments'],datasets:[{data:[4,2],backgroundColor:['rgba(42,74,122,0.85)','rgba(42,74,122,0.4)'],borderColor:'#f7f4ef',borderWidth:2}]},options:fbOpts});
+new Chart(document.getElementById('fbC'),{type:'doughnut',data:{labels:['Links','Reels'],datasets:[{data:[83.3,16.7],backgroundColor:['rgba(42,74,122,0.85)','rgba(42,74,122,0.4)'],borderColor:'#f7f4ef',borderWidth:2}]},options:fbOpts});
+new Chart(document.getElementById('fbA'),{type:'doughnut',data:{labels:['Followers','Non-followers'],datasets:[{data:[50,50],backgroundColor:['rgba(42,74,122,0.85)','rgba(42,74,122,0.4)'],borderColor:'#f7f4ef',borderWidth:2}]},options:fbOpts});
+</script>
+</body>
+</html>
